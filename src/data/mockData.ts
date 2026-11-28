@@ -68,6 +68,8 @@ export interface ProjectItem {
   excerpt: string;
   fullDescription: string;
   mainImageUrl: string;
+    gallery?: string[];
+  videoUrl?: string;
   technologies: string[];
   deliverables: string[];
   client: string;
