@@ -1,5 +1,5 @@
 import { sanityFetch } from './client'
-import { urlForImage } from './image'
+import { urlForImage, urlForFile } from './image'
 import {
   SITE_SETTINGS_QUERY,
   ABOUT_QUERY,
@@ -86,7 +86,12 @@ export async function getProjectsData(): Promise<ProjectItem[]> {
     if (!imageUrl) {
       imageUrl = mockProjectsData[index % mockProjectsData.length]?.mainImageUrl || ''
     }
+    
+    const galleryUrls = Array.isArray(item.gallery)
+      ? item.gallery.map((img: any) => urlForImage(img)?.url()).filter(Boolean)
+      : []
 
+    const videoUrl = item.video ? urlForFile(item.video) || undefined : undefined
     return {
       _id: item._id || `proj-${index}`,
       title: item.title,
@@ -96,6 +101,8 @@ export async function getProjectsData(): Promise<ProjectItem[]> {
       excerpt: item.excerpt || '',
       fullDescription: item.fullDescription || item.excerpt || '',
       mainImageUrl: imageUrl,
+              gallery: galleryUrls,
+        videoUrl,
       technologies: item.technologies || [],
       deliverables: item.deliverables || [],
       client: item.client || 'Confidential Client',
