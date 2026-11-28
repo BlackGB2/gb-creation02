@@ -69,6 +69,26 @@ export const project = defineType({
       type: 'url',
       description: 'Used for remote sample images or placeholder links',
     }),
+        defineField({
+      name: 'gallery',
+      title: 'Additional Photos (Gallery)',
+      type: 'array',
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+        },
+      ],
+    }),
+    defineField({
+      name: 'video',
+      title: 'Project Video',
+      type: 'file',
+      options: {
+        accept: 'video/*',
+      },
+      description: 'Upload a video (mp4, webm) showcasing the project',
+    }),
     defineField({
       name: 'technologies',
       title: 'Technologies & Tools Used',
