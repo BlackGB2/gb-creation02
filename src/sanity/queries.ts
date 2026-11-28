@@ -72,6 +72,8 @@ export const PROJECTS_QUERY = groq`
     fullDescription,
     mainImage,
     mainImageUrl,
+    gallery,
+    video,
     technologies,
     deliverables,
     client,
