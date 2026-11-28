@@ -71,6 +71,30 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               priority
             />
           </div>
+                    {project.gallery && project.gallery.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {project.gallery.map((imgUrl, idx) => (
+                <div
+                  key={idx}
+                  className="relative aspect-video rounded-xl overflow-hidden bg-[#F3F4F6] border border-[#E5E7EB]"
+                >
+                  <Image
+                    src={imgUrl}
+                    alt={`${project.title} screenshot ${idx + 1}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 50vw, 250px"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {project.videoUrl && (
+            <div className="rounded-2xl overflow-hidden border border-[#E5E7EB] bg-black">
+              <video src={project.videoUrl} controls className="w-full aspect-video" />
+            </div>
+          )}
 
           {/* Title and Short Excerpt */}
           <div className="space-y-3">
