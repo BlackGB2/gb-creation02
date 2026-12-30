@@ -62,7 +62,7 @@ export const EDUCATION_QUERY = groq`
 `
 
 export const PROJECTS_QUERY = groq`
-  *[_type == "project"] | order(order asc) {
+ *[_type == "project"] | order(_createdAt desc) {
     _id,
     title,
     slug,
